@@ -28,17 +28,18 @@ ollama serve
 A model can then be installed:
 
 ```sh
-ollama pull qwen3.8:27b-q8_0
+ollama pull qwen3.8:27b-q4_K_M
+ollama pull qwen4:35b-a3b-q4_K_M
 ollama ls
 ```
 
-## OpenAgent
+## OpenCode
 
-Install OpenAgent locally:
+Install OpenCode locally:
 
 ```sh
-curl -fsSL https://opencode.ai/install | bash
-echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> ~/.bashrc
+curl -fsSL https://opencode.ai/v2/install | bash
+grep -qxF 'export PATH="$HOME/.opencode/bin:$PATH"' ~/.bashrc || echo 'export PATH="$HOME/.opencode/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 opencode --version
 ```
@@ -49,7 +50,7 @@ Configure it with the model, and proper permissions:
 cat > ~/.config/opencode/opencode.json <<'EOF'
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "ollama/qwen3.8-27b",
+  "model": "ollama/qwen4",
   "providers": {
     "ollama": {
       "name": "Ollama (local)",
@@ -58,9 +59,13 @@ cat > ~/.config/opencode/opencode.json <<'EOF'
         "baseURL": "http://localhost:11434/v1"
       },
       "models": {
-        "qwen3.8-27b": {
-          "modelID": "qwen3.8:27b-q8_0",
-          "name": "Local Qwen3.8 27B Q8"
+        "qwen3.8": {
+          "modelID": "qwen3.8:27b-q4_K_M",
+          "name": "Local Qwen3.8"
+        },
+        "qwen4": {
+          "modelID": "qwen4:35b-a3b-q4_K_M",
+          "name": "Local Qwen4"
         }
       }
     }
